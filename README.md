@@ -14,6 +14,20 @@ bash build.sh --name myapp --version v1.2.3
 ```
   * Grab builds from the `build/` folder.
 
+## Platforms
+
+`linux-x64`, `linux-arm64`, `win-x64`, `osx-x64`, `osx-arm64`.
+
+Build a subset by overriding the platform lists (empty = skip):
+
+```bash
+LINUX=linux-arm64 WIN= OSX= bash build.sh --name myapp --version v1.2.3
+```
+
+Downloaded NW.js archives are cached in `cache/` and verified against the
+official `SHASUMS256.txt` of the selected NW.js version; failed downloads and
+checksum mismatches abort the build and are not cached.
+
 ## Options
 
 ### -n, --name
@@ -26,7 +40,7 @@ App version
 
 ### -w, --nwversion
 
-NWJS version
+NWJS version (default `v0.121.0`)
 
 ### -p, --prefix
 
