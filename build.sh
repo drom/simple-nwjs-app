@@ -2,7 +2,7 @@
 
 set -e
 
-NWVERSION="v0.115.0"
+NWVERSION="v0.121.0"
 V="v1.0.0"
 N="simpleapp"
 PREFIX=""
@@ -62,7 +62,7 @@ mkdir -p cache
 rm -rf cache/*/*
 
 # get and unpack NWJS packages
-for P in linux-x64
+for P in linux-x64 linux-arm64
 do
   urlget $URL/nwjs-$NWV-$P.tar.gz cache/nwjs-$NWV-$P.tar.gz
   tar -xvf cache/nwjs-$NWV-$P.tar.gz -C cache
@@ -75,7 +75,7 @@ do
 done
 
 # clean cache
-for P in linux-x64 win-x64 osx-x64 osx-arm64
+for P in linux-x64 linux-arm64 win-x64 osx-x64 osx-arm64
 do
   mkdir -p cache/"$N"-$V-$P
   rm -rf cache/"$N"-$V-$P/*
@@ -83,7 +83,7 @@ do
 done
 
 # pack APP packages
-for P in linux-x64
+for P in linux-x64 linux-arm64
 do
   cat cache/"$N"-$V-$P/nw build/"$N"-$V.nw > cache/"$N"-$V-$P/"$N"
   chmod +x cache/"$N"-$V-$P/"$N"
